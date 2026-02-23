@@ -1,0 +1,17 @@
+# Wrangler
+.wrangler/
+.dev.vars
+
+# Node (if tooling added later)
+node_modules/
+npm-debug.log*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
