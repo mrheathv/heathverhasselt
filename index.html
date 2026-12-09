@@ -413,6 +413,98 @@
       color: var(--amber);
     }
 
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+    }
+    .project-card {
+      background: var(--surface);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: background .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s;
+    }
+    .project-card:hover { background: #141c2e; }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: .8rem;
+    }
+    .project-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .project-links {
+      display: flex;
+      gap: .4rem;
+      flex-shrink: 0;
+    }
+    .project-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: .28rem .65rem;
+      border-radius: 2px;
+      transition: all .2s;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+    }
+    .project-link:hover {
+      background: var(--amber);
+      color: #0a0900;
+    }
+    .project-link-gh {
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .project-link-gh:hover {
+      border-color: var(--muted);
+      background: transparent;
+      color: var(--text);
+    }
+    .project-desc {
+      font-size: .85rem;
+      color: var(--text);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .06em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: .2rem .55rem;
+      border-radius: 2px;
+    }
+
     /* ── CONTACT CTA ── */
     .cta-strip {
       background: var(--surface);
@@ -501,6 +593,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -563,6 +656,67 @@
         <h3>AI &amp; Prompt Engineering</h3>
         <p>ChatGPT · Claude<br>Business Analytics Focus</p>
       </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">AI Battle</span>
+          <div class="project-links">
+            <a href="https://battle.heathverhasselt.com" target="_blank" rel="noopener" class="project-link">Live</a>
+            <a href="https://github.com/mrheathv/battle" target="_blank" rel="noopener" class="project-link project-link-gh">GitHub</a>
+          </div>
+        </div>
+        <p class="project-desc">Head-to-head trivia competition pitting GPT-4, Claude, and Gemini against each other to see which model actually knows more.</p>
+        <div class="project-tags">
+          <span class="tag">Cloudflare Pages</span>
+          <span class="tag">GPT-4</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Gemini</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">SimCity Classic Upscale</span>
+          <div class="project-links">
+            <a href="https://hdmicropolis.heathverhasselt.com" target="_blank" rel="noopener" class="project-link">Live</a>
+            <a href="https://github.com/mrheathv/HDMicropolis" target="_blank" rel="noopener" class="project-link project-link-gh">GitHub</a>
+          </div>
+        </div>
+        <p class="project-desc">Fork of the open-source SimCity Classic (Micropolis) engine with 4× xBRZ-upscaled tile art, working scenarios, mobile touch controls, and an experimental WebGPU renderer.</p>
+        <div class="project-tags">
+          <span class="tag">SvelteKit</span>
+          <span class="tag">C++ / WASM</span>
+          <span class="tag">WebGPU</span>
+          <span class="tag">Cloudflare Workers</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">MTG Deck Builder</span>
+          <div class="project-links">
+            <a href="https://mtg-deck-builder.heathverhasselt.com" target="_blank" rel="noopener" class="project-link">Live</a>
+            <a href="https://github.com/mrheathv/mtg_deck_builder" target="_blank" rel="noopener" class="project-link project-link-gh">GitHub</a>
+          </div>
+        </div>
+        <p class="project-desc">AI-powered Magic: The Gathering deck builder with a GPT chat assistant, multi-format support (Standard, Historic, Pioneer, Explorer), and auto-updated card data via monthly GitHub Actions.</p>
+        <div class="project-tags">
+          <span class="tag">OpenAI API</span>
+          <span class="tag">Cloudflare R2</span>
+          <span class="tag">Scryfall API</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+
     </div>
   </section>
 
